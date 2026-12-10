@@ -64,7 +64,7 @@ fi
 # Must match the versitygw image tag in compose.test.yaml (checked
 # below). The SHA-256 of each release asset (from the release's checksums.txt)
 # is pinned further down; --update-pin updates them together with the version.
-version=v1.11.0
+version=v1.12.0
 compose_file=deploy/compose/compose.test.yaml
 if ! grep -q "image: mirror.gcr.io/versity/versitygw:${version}@" "$compose_file"; then
 	die "versitygw ${version} is not the image in ${compose_file}; update the version and checksums in scripts/with-native-s3.sh to match it"
@@ -103,12 +103,12 @@ fi
 
 # A case, not an associative array: macOS ships bash 3.2.
 case "$suffix" in
-Darwin_arm64.tar.gz) expected=678555913e0eb574f38d1daef36fcc584392e9ae2bb966ee6d3d6bbab1e14c31 ;;
-Darwin_x86_64.tar.gz) expected=1a2b405a3c2e4d771510d528c2b1ea364d382b2afe1e3b08f0295a16613a6674 ;;
-Linux_arm64.tar.gz) expected=8bd88019511c288de3ce2e5f0efb86f4092a98f7067371a1a8fa461ec0cc161b ;;
-Linux_x86_64.tar.gz) expected=1f075c9dc92fef232f5b3c7465711ddc5e1b062b2b6df4a3bd246a4be5b35b52 ;;
-Windows_arm64.zip) expected=35b89c150d0b919a03da8abd0687f9f3a896f2d39bed35d5cfdeb9377d28e659 ;;
-Windows_x86_64.zip) expected=2c647cf9ed07ba9d35fdfbb38bb139bc8fde15dc0c94775cacfdf8ba4fdaf33a ;;
+Darwin_arm64.tar.gz) expected=82ac17ed41ab90feff4faf02c4e97ed9ef6bbfa5f20575171376deb54b40f6b3 ;;
+Darwin_x86_64.tar.gz) expected=89f9e40c397aeeff7d83d9452782a42078210df14d29cd00b1d85144eff5aa9a ;;
+Linux_arm64.tar.gz) expected=3d7f2cf798db0d50029af945a713cf0377b67a50d314b0ad3f4b0fe47970d7b6 ;;
+Linux_x86_64.tar.gz) expected=15b44981a0e50e3c96eaa44c416b396a12122fe3f625e71f2db1c26cf36d508e ;;
+Windows_arm64.zip) expected=70c6c30319257779d4f57035d1602a704c21d053b8c34def10a62242d6b8121f ;;
+Windows_x86_64.zip) expected=7781769570a5e85cdeb3bcb02f9206f51267a335a16bf536123e07397f45a31d ;;
 *) die "no pinned SHA-256 for versitygw ${version} asset ${suffix}" ;;
 esac
 
